@@ -160,18 +160,6 @@ void drawscope(bool preload)
     }
 
     glEnable(GL_BLEND);
-
-    // Classic CS crosshair lines across sniper optic
-    glDisable(GL_TEXTURE_2D);
-    glColor4f(0.0f, 0.0f, 0.0f, 0.85f);
-    glLineWidth(2.5f);
-    glBegin(GL_LINES);
-    glVertex2f(0, VIRTH/2);
-    glVertex2f(VIRTW, VIRTH/2);
-    glVertex2f(VIRTW/2, 0);
-    glVertex2f(VIRTW/2, VIRTH);
-    glEnd();
-    glEnable(GL_TEXTURE_2D);
 }
 
 const char *crosshairnames[CROSSHAIR_NUM + 1];  // filled in main.cpp
@@ -222,7 +210,7 @@ void loadcrosshair(const char *type, const char *filename)
 
 COMMAND(loadcrosshair, "ss");
 
-VARP(cscrosshair, 0, 1, 1);
+VARP(cscrosshair, 0, 0, 1);
 VARP(cscrosshair_gap, -10, 4, 30);
 VARP(cscrosshair_size, 1, 9, 50);
 VARP(cscrosshair_thickness, 1, 2, 10);

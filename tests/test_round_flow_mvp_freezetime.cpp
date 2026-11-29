@@ -47,7 +47,7 @@ void test_freeze_time_mechanics()
 
     while(std::getline(cg_file, line))
     {
-        if(line.find("VARP(freezetime, 0, 5, 15)") != std::string::npos) found_freezetime_var = true;
+        if(line.find("VARP(freezetime, 0, 0, 15)") != std::string::npos) found_freezetime_var = true;
         if(line.find("if(is_freezetime()) return in_buy_zone(d)") != std::string::npos) found_can_buy_freeze = true;
         if(line.find("check_freezetime()") != std::string::npos) found_check_freezetime = true;
     }

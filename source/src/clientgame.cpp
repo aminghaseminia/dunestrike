@@ -1067,7 +1067,7 @@ void bombcarrierchanged(int oldcarrier)
         hudoutf("\f1The bomb has been dropped!");
 }
 
-VARP(freezetime, 0, 5, 15);
+VARP(freezetime, 0, 0, 15);   // default 0: rounds start immediately, no freeze
 int freezetime_end = 0;
 static bool was_freezetime = false;
 
