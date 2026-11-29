@@ -18,6 +18,23 @@ Everything below exists to make that flow safe. Do not break it.
 - A pull/merge is **not live on the game server** until the **server binary** is rebuilt and `dunestrike-server` is restarted. `./build-linux.sh` builds both client and server; `make server_install` alone is enough when only the server host needs updating.
 - The server host must run the same protocol/build as the clients. After the protocol bump in this tree, old server binaries will reject new clients.
 
+## Build number — bump on every commit (mandatory)
+
+`DS_BUILD` in `source/src/cube.h` is the build counter the humans read to tell which build they are running.
+
+- **Increment `DS_BUILD` by exactly one in every commit you make.** The bump belongs in the same commit as the change, never a separate "bump version" commit.
+- Never reset it, never reuse a number, never skip more than one. If a rebase/merge leaves two different values, keep the **higher** one and bump by one for the merge commit.
+- The number is surfaced automatically, so it must stay the only source of truth:
+  - client: window title (`Dune Strike - build N (v1400)`)
+  - client: first console line at startup (`Dune Strike build N (game version 1400)`)
+  - client: `clientlog.txt` / `logs/` startup line
+  - server: `logging local Dune Strike server (build N, version 1400, ...)` in the server log
+- Do **not** fold this into `DS_VERSION`. `DS_VERSION` is the game/protocol generation (`1400`); `DS_BUILD` counts commits and changes every time.
+- Changing `cube.h` rebuilds essentially everything (it is in the precompiled header), so bump it **before** the build/verification pass, not after.
+
+Other contributors do not bump it. Expect the number to jump on merge, and that is fine — the invariant is "every commit from this tree has a value larger than the last".
+
+
 ## Local Linux build
 
 - Build dependencies (sudo apt): `clang g++ libsdl2-dev libsdl2-image-dev libopenal-dev libvorbis-dev zlib1g-dev libx11-dev`.

@@ -1400,7 +1400,7 @@ int main(int argc, char **argv)
 
     initserver(dedicated);  // never returns if dedicated
 
-    initlog("world (" STRINGIFY(DS_VERSION) ")");
+    initlog("world (" STRINGIFY(DS_VERSION) ", build " STRINGIFY(DS_BUILD) ")");
     empty_world(7, true);
 
     initlog("video: sdl");
@@ -1409,6 +1409,12 @@ int main(int argc, char **argv)
     initlog("video: mode");
     int useddepthbits = 0, usedfsaa = 0;
     setupscreen(useddepthbits, usedfsaa);
+
+    // Show the build number in the title bar so the running build is obvious.
+    {
+        defformatstring(wintitle)("Dune Strike - build %d (v%d)", DS_BUILD, DS_VERSION < 0 ? -DS_VERSION : DS_VERSION);
+        SDL_SetWindowTitle(screen, wintitle);
+    }
 
     initlog("video: misc");
 
@@ -1439,6 +1445,11 @@ int main(int argc, char **argv)
     // Check these 2 standard fonts have been executed.
     if(!setfont("mono")) fatal("no mono font specified");
     if(!setfont("default")) fatal("no default font specified");
+
+    // Startup banner: build number is bumped on every commit (see AGENTS.md).
+    initlog("banner");
+    clientlogf("Dune Strike build %d (version %d)", DS_BUILD, DS_VERSION);
+    conoutf("\f2Dune Strike\f7 build \f1%d\f7 \f5(game version %d)\f7", DS_BUILD, DS_VERSION);
 
     loadingscreen();
 

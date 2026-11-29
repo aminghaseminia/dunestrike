@@ -5608,7 +5608,7 @@ void initserver(bool dedicated)
         restartlogging();
         if(!logcheck(DSLOG_ERROR)) printf("WARNING: logging not started!\n");
     }
-    mlog(DSLOG_INFO, "logging local Dune Strike server (version %d, protocol %d/%d) now..", DS_VERSION, SERVER_PROTOCOL_VERSION, EXT_VERSION);
+    mlog(DSLOG_INFO, "logging local Dune Strike server (build %d, version %d, protocol %d/%d) now..", DS_BUILD, DS_VERSION, SERVER_PROTOCOL_VERSION, EXT_VERSION);
 
     if(scl.voice) sv_voice = 1;
     mlog(DSLOG_INFO, "in-game voice chat is %s", sv_voice ? "enabled (clients mix simultaneous speakers)" : "disabled (start with -R to enable)");
