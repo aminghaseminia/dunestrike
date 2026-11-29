@@ -76,6 +76,7 @@ void drawvoteicon(float x, float y, int col, int row, bool noblend)
 }
 
 VARP(crosshairsize, 0, 15, 50);
+VARP(showbuild, 0, 1, 1);       // draw DS_BUILD in the HUD corner (see AGENTS.md)
 VARP(showstats, 0, 1, 2);
 VARP(crosshairfx, 0, 1, 3);
 VARP(crosshairteamsign, 0, 1, 1);
@@ -1585,6 +1586,15 @@ void gl_drawhud(int w, int h, int curfps, int nquads, int curvert, bool underwat
         }
     }
     else if(wallclock) draw_text(ltime, VIRTW*2 - text_width(ltime) - FONTH, VIRTH*2 - 3*FONTH/2);
+
+    // Build number (DS_BUILD, bumped every commit - see AGENTS.md).
+    if(showbuild)
+    {
+        pushfont("mono");
+        defformatstring(bstr)("build %d", DS_BUILD);
+        draw_text(bstr, VIRTW*2 - (text_width(bstr) + FONTH/2), FONTH/2, 180, 200, 180, 160);
+        popfont();
+    }
 
     if(editmode && !hideeditinfopanel)
     {

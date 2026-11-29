@@ -78,7 +78,7 @@ extern float waterlevel;
 // Build counter. Shown on the client window title / console and in the server
 // log at startup, so the running build can be identified at a glance.
 // BUMP THIS BY ONE IN EVERY COMMIT - see AGENTS.md ("Build number").
-#define DS_BUILD 1
+#define DS_BUILD 2
 
 #define MAXCLIENTSONMASTER 32           // LAN servers above this are hidden from the browser
 #define CONFIGROTATEMAX 5               // keep 5 old versions of saved.cfg and init.cfg around
